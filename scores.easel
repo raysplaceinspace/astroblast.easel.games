@@ -1,0 +1,19 @@
+pub prop owner.Score = 0
+
+pub fn owner.ScoreSystem() {
+    Score = 0
+    TopContent {
+        with Score {
+            if Score > 0 {
+                H1 { %(Score) }
+            } else {
+                P {
+                    Span(bold=true, color=#0f0) { "Arrow Keys" }
+                    " to move, "
+                    Span(bold=true, color=#0f0) { "Click" }
+                    " to fire"
+                }
+            }
+        }
+    }
+}

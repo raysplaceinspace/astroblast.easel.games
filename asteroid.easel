@@ -1,0 +1,37 @@
+pub fn unit.Asteroid(pos, parent?, division=1) {
+    use body=unit
+    
+    const radius = 3 / division
+    const speed = 2 * division
+    
+    const image = match division {
+        1 => PickRandom(@asteroid-big-*.png),
+        2 => PickRandom(@asteroid-med-*.png),
+        3 => PickRandom(@asteroid-small-*.png),
+        4 => PickRandom(@asteroid-tiny-*.png),
+    }
+
+    Body(pos=, velocity=speed*RandomVector, heading=1rev*Random, turnRate=0.1rev*SignedRandom)
+    BoundaryWrappingSystem(radius=)
+    
+    ImageSprite(image=, radius=, shadow=0.5)
+    PolygonCollider(shape=Circle(radius=), category=Category:Asteroid)
+
+    once BeforeCollide that {
+        if division < 4 {
+            const parent=unit
+            for _ in Range(0, 2) {
+                Spawn unit {
+                    Asteroid(pos=Pos, parent=, division=division+1)
+                }
+            }
+        }
+        Expire
+    }
+
+    once BeforeDespawn {
+        repeat 3 {
+            Spark(radius=1, screenOffset=radius*Random*RandomVector, glaze=1, luminous=1, color=#fc4, feather=1)
+        }
+    }
+}

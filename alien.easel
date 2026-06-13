@@ -1,0 +1,10 @@
+pub fn unit.Alien(pos) {
+    use body=unit
+    const radius=2
+    const speed=4
+
+    Body(pos=, velocity=speed*RandomVector, turnRate=0.2rev)
+    PolygonCollider(shape=Circle(radius=), category=Category:Alien)
+    ImageSprite(image=@alien.png, radius=, shadow=0.5)
+    BoundaryWrappingSystem(radius=)
+}

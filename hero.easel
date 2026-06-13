@@ -1,0 +1,46 @@
+pub fn unit.Hero([owner]) {
+    use body=unit
+    
+    const radius=1
+
+    Body(pos = 0.5 * BoundaryRadius * Random * RandomVector)
+    BoundaryWrappingSystem(radius=)
+    ImageSprite(@hero.png, radius=1.5*radius, angleOffset=0.25rev, shadow=0.5)
+    TextSprite(PlayerName, screenOffset=@(0, 2*radius), radius=0.5, vAlign=VAlign:Top, opacity=0.5, noRotation=true, stroke=0.25)
+
+    PolygonCollider(shape=Circle(radius=), category=Category:Hero)
+    LimitSpeed(maxSpeed=30)
+    DecayTurnRate
+
+    on BeforeCollide {
+        Expire
+    }
+
+    on BeforeDespawn {
+        repeat 5 {
+            Spark(radius=, color=#ffffff, luminous=1, bloom=3, feather=1, dissipate=0.75s, splatter=1, speed=10)
+        }
+    }
+    
+    with Pointer {
+        Heading = Angle(Pointer - Pos)
+    }
+    
+    on BeforePhysics {
+        if Joystick == @(0, 0) { continue }
+        Velocity += 0.5 * Joystick
+        Spark(
+            color=#ff8800, dissipate=0.5s, radius=0.5*radius,
+            luminous=1, shine=0.5, bloom=1, layer=-5,
+            splatter=1, velocity=-25*Direction(Heading))
+    }
+
+    on ButtonDown(Click) {
+        CommenceGame
+        
+        Spawn projectile {
+            Laser
+        }
+        await Tick(0.1s)
+    }
+}

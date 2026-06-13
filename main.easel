@@ -1,0 +1,59 @@
+pub game fn World.Main(maxHumanPlayers=5) {
+    ButtonRemap(KeyW, ArrowUp)
+    ButtonRemap(KeyA, ArrowLeft)
+    ButtonRemap(KeyS, ArrowDown)
+    ButtonRemap(KeyD, ArrowRight)
+    KeyboardVirtualJoystick(left=ArrowLeft, right=ArrowRight, up=ArrowUp, down=ArrowDown)
+    
+    ImageSprite(body=@(0, 0), image=@background.png, radius=7, repeatX=100, repeatY=100, layer=-100)
+    Camera(@(0,0), radius=BoundaryRadius)
+    Viewport(aspectRatio=1)
+
+    SpawnEachPlayer owner {
+        ScoreSystem
+        
+        await Subspawn unit {
+            Hero
+        }
+        await Subspawn dialog {
+            GameOverDialog
+        }
+    }
+
+    on Tick(1s) {
+        if QueryCount(filter=Category:Asteroid) < 30 {
+            const radius=4
+            let pos = RandomBoundaryPos(radius=)
+            if pos.QueryAnyWithinRadius(radius=) { continue }
+            Spawn unit {
+                Asteroid(pos=)
+            }
+        }
+    }
+
+    on Tick(5s) {
+        if QueryCount(filter=Category:Alien) < 1 {
+            const radius=5
+            
+            Spawn unit {
+                Alien(pos=RandomBoundaryPos(radius=))
+            }
+        }
+    }
+}
+
+fn RandomBoundaryPos([radius]) -> vector {
+    return @(BoundaryRadius + radius, SignedRandom*BoundaryRadius).Rotate(Random.Quantize(0.25) * 1rev)
+}
+
+pub fn dialog.GameOverDialog([owner]) {
+    OverlayContent {
+        VStack(align=Align:Center) {
+            Standout { FlyInWords("Game Over") }
+
+            HStack(animate=Animate:FlyFromBottom, align=Align:Center) {
+                RaisedButton(Main, backgroundColor=Color:Primary) { "Play Again" }
+            }
+        }
+    }
+}
