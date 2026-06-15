@@ -1,7 +1,6 @@
 pub fn unit.Hero([owner]) {
     use body=unit
-    
-    const radius=1
+    let radius=1
     
     Body(pos = 0.5 * BoundaryRadius * Random * RandomVector)
     PolygonCollider(shape=Circle(radius=), category=Category:Hero)

@@ -2,7 +2,7 @@ pub collect unit.NumExtraLasers ~ Sum
 
 pub fn unit.MultiShotPowerup(pos) {
     use body=unit
-    const radius=0.5, speed=2, color=#ffaa00
+    let radius=0.5, speed=2, color=#ffaa00
 
     Body(pos=, velocity = speed * RandomVector)
     BoundaryWrappingSystem(radius=)

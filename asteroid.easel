@@ -40,7 +40,7 @@ pub fn unit.Asteroid(pos, parent?, division=1) {
             Spark(radius=1, screenOffset=radius*Random*RandomVector, glaze=1, luminous=1, color=#fc4, feather=1)
         }
         if division < 4 {
-            const parent=unit
+            let parent=unit
             for _ in Range(0, 2) {
                 Spawn unit {
                     Asteroid(pos=Pos, parent=, division=division+1)
