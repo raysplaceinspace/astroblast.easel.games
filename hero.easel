@@ -7,16 +7,15 @@ pub fn unit.Hero([owner]) {
     
     BoundaryWrappingSystem(radius=)
     HealthSystem(maxHealth=100)
+    
+    TextSprite(PlayerName, screenOffset=@(0, 2*radius), radius=0.5, vAlign=VAlign:Top, opacity=0.5, noRotation=true, stroke=0.25, strobe=false)
+    Strand(body=unit, to=Position:AtPointer, color=#00000000, fade=#000000ff, opacity=0.1, radius=0.2, audience=owner, strobe=false, layer=-50)
 
     with Health {
         await Paint
         let proportion = Health / MaxHealth
         ImageSprite(@hero.png, color=proportion.Mix(#f88, #fff), radius=1.5*radius, angleOffset=0.25rev, shadow=0.5)
     }
-
-    Strand(body=unit, to=Position:AtPointer, color=#00000000, fade=#000000ff, opacity=0.1, radius=0.2, audience=owner, strobe=false, layer=-50)
-    
-    TextSprite(PlayerName, screenOffset=@(0, 2*radius), radius=0.5, vAlign=VAlign:Top, opacity=0.5, noRotation=true, stroke=0.25, strobe=false)
     
     on BeforePhysics {
         let direction = @(0, 0)

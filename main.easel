@@ -16,10 +16,9 @@ pub game fn World.Main(maxHumanPlayers=5) {
         }
         
         Eliminate
-        let isNewHighScore = SubmitScoreToLeaderboard(Score)
         
         Subspawn dialog {
-            GameOverDialog(isNewHighScore=)
+            GameOverDialog
         }
     }
 
@@ -31,6 +30,34 @@ pub game fn World.Main(maxHumanPlayers=5) {
         await PlayAsteroidRound
         await PlayUpgradeRound
         AsteroidSpeedMultiplier *= 1.1
+    }
+}
+
+fn dialog.GameOverDialog([owner]) {
+    OverlayContent {
+        VStack(align=Align:Center) {
+            H1(fontSize=5) { FlyInWords("Game Over") }
+
+            InsetPanel(align=Align:Center, animate=Animate:FlyFromBottom) {
+                P {
+                    "Score: "
+                    Span(bold=true) {%(Score) }
+                }
+                
+                if HasBeatenBestScore {
+                    P(color=#e580ff, bold=true) {
+                        "New high score!"
+                    }
+                }
+            }
+
+            Blank(height=0.5)
+            
+            HStack(align=Align:Center, animate=Animate:FlyFromBottom) {
+                RaisedButton(Main, backgroundColor=Color:Primary, expand=true) { "Play Again" }
+                RaisedButton(HomePage, backgroundColor=Color:Secondary, expand=true) { "High Scores" }
+            }
+        }
     }
 }
 
@@ -47,32 +74,4 @@ fn dialog.WaitingForPlayersDialog {
     }
     once Pressed<startGame> { CommenceGame }
     once GameCommenced { Expire }
-}
-
-fn dialog.GameOverDialog(isNewHighScore, [owner]) {
-    OverlayContent {
-        VStack(align=Align:Center) {
-            H1(fontSize=5) { FlyInWords("Game Over") }
-
-            InsetPanel(align=Align:Center, animate=Animate:FlyFromBottom) {
-                P {
-                    "Score: "
-                    Span(bold=true) {%(Score) }
-                }
-                
-                if isNewHighScore {
-                    P(color=#e580ff, bold=true) {
-                        "New high score!"
-                    }
-                }
-            }
-
-            Blank(height=0.5)
-            
-            HStack(align=Align:Center, animate=Animate:FlyFromBottom) {
-                RaisedButton(Main, backgroundColor=Color:Primary, expand=true) { "Play Again" }
-                RaisedButton(HomePage, backgroundColor=Color:Secondary, expand=true) { "High Scores" }
-            }
-        }
-    }
 }
