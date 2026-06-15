@@ -24,8 +24,10 @@ pub fn projectile.Laser(unit, angleOffset=0rev, [owner]) {
         repeat 5 { Spark(color=, radius=, shine=0.5, splatter=1, dissipate=0.5s) }
         
         if that.Category.Overlaps(Category:Asteroid) {
-            Score += 10
             that.ApplyDamage(10 * DamageFactor)
+            if that.Health <= 0 {
+                Score += 10
+            }
         }
         Expire
     }
