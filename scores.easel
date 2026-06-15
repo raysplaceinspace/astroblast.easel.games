@@ -31,15 +31,15 @@ pub fn owner.ScoreSystem() {
     }
 }
 
-prop World.Leaderboard
+prop World.FetchedLeaderboard
 pub fn World.LeaderboardPanel([ui]) {
     once FetchLeaderboard([&BestScore]) leaderboard {
-        Leaderboard = leaderboard
+        FetchedLeaderboard = leaderboard
     }
 
-    with Leaderboard {
-        if Leaderboard {
-            for use index, player in Leaderboard %%{
+    with FetchedLeaderboard {
+        if FetchedLeaderboard {
+            for use index, player in FetchedLeaderboard %%{
                 ShinyPanel(backgroundColor=#b0f, vPadding=0.4) {
                     HStack {
                         P(fontSize=0.75, color=#eee, width=1.5, align=Align:Center) {
@@ -59,7 +59,7 @@ pub fn World.LeaderboardPanel([ui]) {
                 }
             }
 
-            if Leaderboard.IsEmpty {
+            if FetchedLeaderboard.IsEmpty {
                 P { "No one on the leaderboard... yet" }
             }
         } else {
