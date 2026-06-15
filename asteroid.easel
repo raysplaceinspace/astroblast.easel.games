@@ -3,10 +3,10 @@ pub prop World.AsteroidSpeedMultiplier = 1
 pub fn unit.Asteroid(pos, parent?, division=1) {
     use body=unit
     
-    const radius = 3 / division
-    const speed = 2 * AsteroidSpeedMultiplier * division
+    let radius = 3 / division
+    let speed = 2 * AsteroidSpeedMultiplier * division
     
-    const image = match division {
+    let image = match division {
         1 => PickRandom(@asteroid-big-*.png),
         2 => PickRandom(@asteroid-med-*.png),
         3 => PickRandom(@asteroid-small-*.png),

@@ -3,7 +3,6 @@ pub game fn World.Main(maxHumanPlayers=5) {
     ButtonRemap(KeyA, ArrowLeft)
     ButtonRemap(KeyS, ArrowDown)
     ButtonRemap(KeyD, ArrowRight)
-    KeyboardVirtualJoystick(left=ArrowLeft, right=ArrowRight, up=ArrowUp, down=ArrowDown)
     
     ImageSprite(body=@(0, 0), image=@background.png, radius=7, repeatX=100, repeatY=100, layer=Layer:Background)
     Camera(@(0,0), radius=BoundaryRadius)

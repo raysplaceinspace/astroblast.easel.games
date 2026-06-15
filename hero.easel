@@ -41,8 +41,14 @@ pub fn unit.Hero([owner]) {
     }
     
     on BeforePhysics {
-        if Joystick == @(0, 0) { continue }
-        Velocity += 0.5 * Joystick
+        let direction = @(0, 0)
+        if IsButtonDown(ArrowLeft) { direction -= @(1, 0) }
+        if IsButtonDown(ArrowRight) { direction += @(1, 0) }
+        if IsButtonDown(ArrowUp) { direction -= @(0, 1) }
+        if IsButtonDown(ArrowDown) { direction += @(0, 1) }
+        if direction == @(0, 0) { continue }
+        
+        Velocity += 0.5 * direction
         Spark(
             color=#ff8800, dissipate=0.5s, radius=0.5*radius,
             luminous=1, shine=0.5, bloom=1, layer=-5,

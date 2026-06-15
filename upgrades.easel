@@ -9,8 +9,7 @@ pub gallery owner.UpgradePanels
 
 pub await fn PlayUpgradeRound() {
     await Spawn {
-        const players = QueryPlayers(isEliminated=false)
-        for use owner in players {
+        for use owner in QueryPlayers(isEliminated=false) {
             Subspawn dialog {
                 DespawnBefore(owner) // if players leaves, don't let them block everyone else
                 give PlayersStillUpgrading(owner)
