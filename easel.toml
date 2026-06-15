@@ -1,5 +1,6 @@
 [project]
-name = "Astroblast 2"
+name = "Astroblast"
+domain = "easel.games/@raysplaceinspace/astroblast"
 
 [authors]
 "u1z.DHAVSGw" = "raysplaceinspace"

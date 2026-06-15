@@ -1,8 +1,10 @@
+pub prop World.AsteroidSpeedMultiplier = 1
+
 pub fn unit.Asteroid(pos, parent?, division=1) {
     use body=unit
     
     const radius = 3 / division
-    const speed = 2 * division
+    const speed = 2 * AsteroidSpeedMultiplier * division
     
     const image = match division {
         1 => PickRandom(@asteroid-big-*.png),
@@ -11,13 +13,32 @@ pub fn unit.Asteroid(pos, parent?, division=1) {
         4 => PickRandom(@asteroid-tiny-*.png),
     }
 
-    Body(pos=, velocity=speed*RandomVector, heading=1rev*Random, turnRate=0.1rev*SignedRandom)
-    BoundaryWrappingSystem(radius=)
-    
-    ImageSprite(image=, radius=, shadow=0.5)
+    Body(
+        pos=,
+        velocity = speed * RandomVector,
+        heading=1rev*Random,
+        turnRate=0.1rev*SignedRandom,
+    )
     PolygonCollider(shape=Circle(radius=), category=Category:Asteroid)
+    BoundaryWrappingSystem(radius=)
+    DrainingSystem(radius=)
+    
+    HealthSystem(maxHealth = 100 / division)
 
-    once BeforeCollide that {
+    with Health {
+        await Paint
+        let proportion = Health / MaxHealth
+        ImageSprite(image=, color=proportion.Mix(#f88, #fff), radius=, shadow=0.5)
+    }
+
+    on Hurt {
+        Strobe(growth=0.1, shine=0.5, dissipate=0.25s)
+    } 
+
+    once OutOfHealth {
+        repeat 3 {
+            Spark(radius=1, screenOffset=radius*Random*RandomVector, glaze=1, luminous=1, color=#fc4, feather=1)
+        }
         if division < 4 {
             const parent=unit
             for _ in Range(0, 2) {
@@ -29,9 +50,7 @@ pub fn unit.Asteroid(pos, parent?, division=1) {
         Expire
     }
 
-    once BeforeDespawn {
-        repeat 3 {
-            Spark(radius=1, screenOffset=radius*Random*RandomVector, glaze=1, luminous=1, color=#fc4, feather=1)
-        }
+    on BeforeCollide that {
+        that.ApplyDamage(50 / division)
     }
 }

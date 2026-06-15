@@ -1,0 +1,24 @@
+pub prop unit.Health
+pub prop unit.MaxHealth
+pub signal unit.OutOfHealth
+pub signal unit.Hurt
+
+pub fn unit.ApplyDamage(damage) {
+    if Health > 0 {
+        Health -= damage
+        Hurt
+    }
+}
+
+pub fn unit.HealthSystem(maxHealth=100) {
+    Health = maxHealth
+    MaxHealth = maxHealth
+
+    with Health {
+        if Health <= 0 {
+            OutOfHealth
+            Expire
+            break
+        }
+    }
+}

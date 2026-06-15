@@ -5,7 +5,7 @@ pub game fn World.Main(maxHumanPlayers=5) {
     ButtonRemap(KeyD, ArrowRight)
     KeyboardVirtualJoystick(left=ArrowLeft, right=ArrowRight, up=ArrowUp, down=ArrowDown)
     
-    ImageSprite(body=@(0, 0), image=@background.png, radius=7, repeatX=100, repeatY=100, layer=-100)
+    ImageSprite(body=@(0, 0), image=@background.png, radius=7, repeatX=100, repeatY=100, layer=Layer:Background)
     Camera(@(0,0), radius=BoundaryRadius)
     Viewport(aspectRatio=1)
 
@@ -15,44 +15,64 @@ pub game fn World.Main(maxHumanPlayers=5) {
         await Subspawn unit {
             Hero
         }
-        await Subspawn dialog {
-            GameOverDialog
+        
+        Eliminate
+        let isNewHighScore = SubmitScoreToLeaderboard(Score)
+        
+        Subspawn dialog {
+            GameOverDialog(isNewHighScore=)
         }
     }
 
-    on Tick(1s) {
-        if QueryCount(filter=Category:Asteroid) < 30 {
-            const radius=4
-            let pos = RandomBoundaryPos(radius=)
-            if pos.QueryAnyWithinRadius(radius=) { continue }
-            Spawn unit {
-                Asteroid(pos=)
-            }
-        }
+    await Spawn dialog {
+        WaitingForPlayersDialog
     }
 
-    on Tick(5s) {
-        if QueryCount(filter=Category:Alien) < 1 {
-            const radius=5
-            
-            Spawn unit {
-                Alien(pos=RandomBoundaryPos(radius=))
-            }
-        }
+    while QueryAnyPlayer(isEliminated=false) {
+        await PlayAsteroidRound
+        await PlayUpgradeRound
+        AsteroidSpeedMultiplier *= 1.1
     }
 }
 
-fn RandomBoundaryPos([radius]) -> vector {
-    return @(BoundaryRadius + radius, SignedRandom*BoundaryRadius).Rotate(Random.Quantize(0.25) * 1rev)
+fn dialog.WaitingForPlayersDialog {
+    BottomContent {
+        Panel {
+            VStack {
+                H3 { "Waiting for players..." }
+                HStack {
+                    RaisedButton(PressIntent<startGame>, backgroundColor=Color:Primary, expand=true) { "Start Game" }
+                }
+            }
+        }
+    }
+    once Pressed<startGame> { CommenceGame }
+    once GameCommenced { Expire }
 }
 
-pub fn dialog.GameOverDialog([owner]) {
+fn dialog.GameOverDialog(isNewHighScore, [owner]) {
     OverlayContent {
         VStack(align=Align:Center) {
-            Standout { FlyInWords("Game Over") }
+            H1(fontSize=5) { FlyInWords("Game Over") }
 
-            HStack(animate=Animate:FlyFromBottom, align=Align:Center) {
-                RaisedButton(Main, backgroundColor=Color:Primary) { "Play Again" }
+            InsetPanel(align=Align:Center, animate=Animate:FlyFromBottom) {
+                P {
+                    "Score: "
+                    Span(bold=true) {%(Score) }
+                }
+                
+                if isNewHighScore {
+                    P(color=#e580ff, bold=true) {
+                        "New high score!"
+                    }
+                }
+            }
+
+            Blank(height=0.5)
+            
+            HStack(align=Align:Center, animate=Animate:FlyFromBottom) {
+                RaisedButton(Main, backgroundColor=Color:Primary, expand=true) { "Play Again" }
+                RaisedButton(HomePage, backgroundColor=Color:Secondary, expand=true) { "High Scores" }
             }
         }
     }

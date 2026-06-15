@@ -1,0 +1,52 @@
+pub collect World.IsDraining = false
+
+pub await fn PlayAsteroidRound(duration=30s) {
+    await Spawn {
+        PrintBottom(duration=5s) {
+            Panel(backgroundColor=#f004, animate=Animate:FlyFromTop) {
+                "Warning: Incoming Asteroids!"
+            }
+            Blank(height=1)
+        }
+        
+        on Tick(1s) {
+            if QueryCount(filter=Category:Asteroid) < 10 {
+                const radius=5
+                let pos = RandomBoundaryPos(radius=)
+                if pos.QueryAnyWithinRadius(radius=) { continue }
+                Spawn unit {
+                    Asteroid(pos=)
+                }
+            }
+        }
+        
+        once Tick(10s) {
+            Spawn unit {
+                MultiShotPowerup(pos = RandomBoundaryPos(radius=3))
+            }
+        }
+        
+        await Tick(duration)
+        Expire
+    }
+    await Spawn {
+        give IsDraining(true)
+        while QueryAny(filter=Category:Asteroid) { await Tick }
+        Expire
+    }
+}
+
+fn RandomBoundaryPos([radius]) -> vector {
+    return @(BoundaryRadius + radius, SignedRandom*BoundaryRadius).Rotate(Random.Quantize(0.25) * 1rev)
+}
+
+pub fn this.DrainingSystem(radius, [body]) {
+    with IsDraining {
+        while IsDraining {
+            if Pos.X.Abs > BoundaryRadius + radius || Pos.Y.Abs > BoundaryRadius + radius {
+                Expire
+            }
+            await AfterPhysics
+        }
+    }
+}

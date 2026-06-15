@@ -1,0 +1,92 @@
+pub prop owner.DamageFactor = 1
+symbol WantDamage
+
+pub prop owner.RateOfFireFactor = 1
+symbol WantRateOfFire
+
+pub collect World.PlayersStillUpgrading
+pub gallery owner.UpgradePanels
+
+pub await fn PlayUpgradeRound() {
+    await Spawn {
+        const players = QueryPlayers(isEliminated=false)
+        for use owner in players {
+            Subspawn dialog {
+                DespawnBefore(owner) // if players leaves, don't let them block everyone else
+                give PlayersStillUpgrading(owner)
+                await UpgradeDialog
+            }
+        }
+
+        Subspawn dialog {
+            WaitingForPlayersToUpgradeDialog
+        }
+
+        while !PlayersStillUpgrading.IsEmpty {
+            await PlayersStillUpgrading
+        }
+        Expire
+    }
+}
+
+await fn dialog.UpgradeDialog([owner]) {
+    OverlayContent {
+        H1(animate=Animate:FlyFromBottom) { "Asteroid Field Cleared!" }
+        
+        await Tick(0.1s)
+        UpgradeOptionPanel(WantDamage) { "+30% Damage" }
+        
+        await Tick(0.1s)
+        UpgradeOptionPanel(WantRateOfFire) { "+25% Rate of Fire" }
+    }
+
+    once Pressed<upgrade> choice {
+        match choice {
+            WantDamage => {
+                DamageFactor += 0.3
+                PrintUpgradedMsg { "Damage upgraded!" }
+            },
+            WantRateOfFire => {
+                RateOfFireFactor += 0.25
+                PrintUpgradedMsg { "Rate of fire upgraded!" }
+            },
+        }
+        Expire
+    }
+}
+
+fn UpgradeOptionPanel(choice, [ui]) |use ui| {
+    Panel(animate=Animate:FlyFromBottom) {
+        HStack {
+            P { delve() }
+            Blank(expand=true)
+            RaisedButton(PressIntent<upgrade>(choice), backgroundColor=Color:Primary) { "Upgrade" }
+        }
+    }
+}
+
+fn PrintUpgradedMsg() |use ui| {
+    PrintBottom(duration=7s) {
+        InsetPanel(align=Align:Center) {
+            delve()
+        }
+    }
+}
+
+fn dialog.WaitingForPlayersToUpgradeDialog() {
+    BottomContent {
+        InsetPanel {
+            P(fontSize=0.9) {
+                "Waiting for players to choose an upgrade: "
+                with PlayersStillUpgrading {
+                    for use index, owner in PlayersStillUpgrading %%{
+                        if index > 0 {
+                            ", "
+                        }
+                        PlayerNameDisplay
+                    }
+                }
+            }
+        }
+    }
+}

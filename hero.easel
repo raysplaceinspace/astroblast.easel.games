@@ -2,21 +2,35 @@ pub fn unit.Hero([owner]) {
     use body=unit
     
     const radius=1
-
+    
     Body(pos = 0.5 * BoundaryRadius * Random * RandomVector)
     BoundaryWrappingSystem(radius=)
-    ImageSprite(@hero.png, radius=1.5*radius, angleOffset=0.25rev, shadow=0.5)
-    TextSprite(PlayerName, screenOffset=@(0, 2*radius), radius=0.5, vAlign=VAlign:Top, opacity=0.5, noRotation=true, stroke=0.25)
+    HealthSystem(maxHealth=100)
 
     PolygonCollider(shape=Circle(radius=), category=Category:Hero)
     LimitSpeed(maxSpeed=30)
     DecayTurnRate
 
-    on BeforeCollide {
-        Expire
+    Strand(body=unit, to=Position:AtPointer, color=#00000000, fade=#000000ff, opacity=0.1, radius=0.2, audience=owner, strobe=false, layer=Layer:Aim)
+    
+    TextSprite(PlayerName, screenOffset=@(0, 2*radius), radius=0.5, vAlign=VAlign:Top, opacity=0.5, noRotation=true, stroke=0.25, strobe=false)
+
+    with Health {
+        let proportion = Health / MaxHealth
+        ImageSprite(@hero.png, color=proportion.Mix(#f88, #fff), radius=1.5*radius, angleOffset=0.25rev, shadow=0.5)
     }
 
-    on BeforeDespawn {
+    on BeforeCollide that {
+        if that.Category.Overlaps(Category:Asteroid) {
+            that.ApplyDamage(50)
+        }
+    }
+
+    on Hurt {
+        Strobe(growth=0.25, shine=1, dissipate=0.25s)
+    }
+
+    once OutOfHealth {
         repeat 5 {
             Spark(radius=, color=#ffffff, luminous=1, bloom=3, feather=1, dissipate=0.75s, splatter=1, speed=10)
         }
@@ -36,11 +50,18 @@ pub fn unit.Hero([owner]) {
     }
 
     on ButtonDown(Click) {
+        const AnglePerLaser = 0.03rev
         CommenceGame
-        
-        Spawn projectile {
-            Laser
+
+        while IsButtonDown(Click) {
+            let startAngle = -NumExtraLasers * AnglePerLaser
+            for i in Range(0, 1 + NumExtraLasers) {
+                Spawn projectile {
+                    Laser(angleOffset = startAngle + i * AnglePerLaser)
+                }
+            }
+            
+            await Tick(0.5s / RateOfFireFactor)
         }
-        await Tick(0.1s)
     }
 }

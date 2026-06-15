@@ -1,0 +1,32 @@
+pub collect unit.NumExtraLasers ~ Sum
+
+pub fn unit.MultiShotPowerup(pos) {
+    use body=unit
+    const radius=0.5, speed=2, color=#ffaa00
+
+    Body(pos=, velocity = speed * RandomVector)
+    BoundaryWrappingSystem(radius=)
+    DrainingSystem(radius=)
+    
+    PolygonCollider(shape=Circle(radius=), category=Category:Powerup, collideWith=Category:Hero)
+    PolygonSprite(shape=Circle(radius=1.5*radius), color=, opacity=0.5, luminous=1, bloom=3, bloomAlpha=1)
+    ImageSprite(@bolt.png, radius=, luminous=1)
+
+    once BeforeCollide that {
+        if that.Category.Overlaps(Category:Hero) {
+            use unit=that, body=unit
+            Spawn {
+                give that.NumExtraLasers(2)
+
+                PolygonSprite(
+                    shape=Circle(radius=0),
+                    color=, luminous=1, bloom=5, bloomAlpha=1,
+                    opacity=0.5, flicker=0.25,
+                    layer=Layer:Buff)
+
+                once Tick(10s) { Expire }
+            }
+        }
+        Expire
+    }
+}

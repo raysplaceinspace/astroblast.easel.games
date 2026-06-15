@@ -1,0 +1,4 @@
+pub const Layer:Background = -100
+pub const Layer:Aim = -20
+pub const Layer:Buff = -10
+pub const Layer:Default = 0
