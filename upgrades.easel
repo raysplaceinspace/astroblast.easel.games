@@ -5,7 +5,6 @@ pub prop owner.RateOfFireFactor = 1
 symbol WantRateOfFire
 
 pub collect World.PlayersStillUpgrading
-pub gallery owner.UpgradePanels
 
 pub await fn PlayUpgradeRound() {
     await Spawn {
