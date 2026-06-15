@@ -4,7 +4,7 @@ pub game fn World.Main(maxHumanPlayers=5) {
     ButtonRemap(KeyS, ArrowDown)
     ButtonRemap(KeyD, ArrowRight)
     
-    ImageSprite(body=@(0, 0), image=@background.png, radius=7, repeatX=100, repeatY=100, layer=Layer:Background)
+    ImageSprite(body=@(0, 0), image=@background.png, radius=7, repeatX=100, repeatY=100, layer=-100)
     Camera(@(0,0), radius=BoundaryRadius)
     Viewport(aspectRatio=1)
 

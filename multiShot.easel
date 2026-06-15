@@ -22,7 +22,7 @@ pub fn unit.MultiShotPowerup(pos) {
                     shape=Circle(radius=0),
                     color=, luminous=1, bloom=5, bloomAlpha=1,
                     opacity=0.5, flicker=0.25,
-                    layer=Layer:Buff)
+                    layer=-10)
 
                 once Tick(10s) { Expire }
             }

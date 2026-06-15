@@ -11,8 +11,8 @@ pub fn unit.ApplyDamage(damage) {
 }
 
 pub fn unit.HealthSystem(maxHealth=100) {
-    Health = maxHealth
     MaxHealth = maxHealth
+    Health = maxHealth
 
     with Health {
         if Health <= 0 {
