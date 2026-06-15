@@ -1,5 +1,5 @@
 pub tangible category Category:Hero
+pub tangible category Category:Projectile
 pub tangible category Category:Alien
 pub tangible category Category:Asteroid
-pub tangible category Category:Projectile
 pub tangible category Category:Powerup
