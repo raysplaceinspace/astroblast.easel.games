@@ -1,4 +1,4 @@
-pub fn projectile.Laser(angleOffset=0rev, [unit, owner]) {
+pub fn projectile.Laser(unit, angleOffset=0rev, [owner]) {
     use body=projectile, luminous=1
     let speed=50, radius=0.25, color=#00ccff
 

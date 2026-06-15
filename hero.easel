@@ -62,7 +62,7 @@ pub fn unit.Hero([owner]) {
             let startAngle = -NumExtraLasers * AnglePerLaser
             for i in Range(0, 1 + NumExtraLasers) {
                 Spawn projectile {
-                    Laser(angleOffset = startAngle + i * AnglePerLaser)
+                    Laser(unit=, angleOffset = startAngle + i * AnglePerLaser)
                 }
             }
             
