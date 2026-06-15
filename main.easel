@@ -55,7 +55,7 @@ fn dialog.GameOverDialog([owner]) {
             
             HStack(align=Align:Center, animate=Animate:FlyFromBottom) {
                 RaisedButton(Main, backgroundColor=Color:Primary, expand=true) { "Play Again" }
-                RaisedButton(HomePage, backgroundColor=Color:Secondary, expand=true) { "High Scores" }
+                RaisedButton(LeaderboardPage, backgroundColor=Color:Secondary, expand=true) { "High Scores" }
             }
         }
     }
