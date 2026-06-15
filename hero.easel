@@ -11,8 +11,6 @@ pub fn unit.Hero([owner]) {
     }
 
     PolygonCollider(shape=Circle(radius=), category=Category:Hero)
-    LimitSpeed(maxSpeed=30)
-    DecayTurnRate
     
     BoundaryWrappingSystem(radius=)
     HealthSystem(maxHealth=100)
