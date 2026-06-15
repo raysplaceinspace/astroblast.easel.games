@@ -6,7 +6,7 @@ pub fn projectile.Laser(unit, angleOffset=0rev, [owner]) {
         pos=unit.Pos,
         velocity = speed * Direction(unit.Heading + angleOffset),
     )
-    PolygonCollider(shape=Circle(radius=), category=Category:Projectile, parent=unit, intercept=true)
+    PolygonCollider(shape=Circle(radius=), category=Category:Projectile, intercept=true, parent=unit)
 
     on Paint {
         Streak(color=, radius=, dissipate=0.1s, bloom=2, bloomAlpha=1, glare=1, shadow=0.5)
