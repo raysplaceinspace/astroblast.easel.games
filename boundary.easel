@@ -1,7 +1,7 @@
 pub const BoundaryRadius = 20
 
 pub fn this.BoundaryWrappingSystem(radius, [body]) {
-    on BeforePhysics {
+    on AfterPhysics {
         if Pos.X.Abs > radius + BoundaryRadius && Velocity.X.Sign == Pos.X.Sign {
             Pos *= @(-1, 0)
         }

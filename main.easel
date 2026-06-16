@@ -13,6 +13,7 @@ pub game fn World.Main(maxHumanPlayers=5) {
         
         await Subspawn unit {
             Hero
+            UpgradeSystem
         }
         
         Eliminate
@@ -47,6 +48,21 @@ fn PrintWaveMsg(wave) {
     }
 }
 
+fn dialog.WaitingForPlayersDialog {
+    BottomContent {
+        Panel {
+            VStack {
+                H3 { "Waiting for players..." }
+                HStack {
+                    RaisedButton(PressIntent<startGame>, backgroundColor=Color:Primary, expand=true) { "Start Game" }
+                }
+            }
+        }
+    }
+    once Pressed<startGame> { CommenceGame }
+    once GameCommenced { Expire }
+}
+
 fn dialog.GameOverDialog([owner]) {
     OverlayContent {
         VStack(align=Align:Center) {
@@ -73,19 +89,4 @@ fn dialog.GameOverDialog([owner]) {
             }
         }
     }
-}
-
-fn dialog.WaitingForPlayersDialog {
-    BottomContent {
-        Panel {
-            VStack {
-                H3 { "Waiting for players..." }
-                HStack {
-                    RaisedButton(PressIntent<startGame>, backgroundColor=Color:Primary, expand=true) { "Start Game" }
-                }
-            }
-        }
-    }
-    once Pressed<startGame> { CommenceGame }
-    once GameCommenced { Expire }
 }

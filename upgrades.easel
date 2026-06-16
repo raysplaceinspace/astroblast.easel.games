@@ -1,30 +1,15 @@
 pub prop owner.DamageFactor = 1
-symbol WantDamage
-
 pub prop owner.RateOfFireFactor = 1
+
+symbol WantDamage
 symbol WantRateOfFire
 
+pub signal World.TriggerUpgradeMode
 pub collect World.PlayersStillUpgrading
 
 pub await fn PlayUpgradeRound() {
     await Spawn {
-        for use owner in QueryPlayers(isEliminated=false) {
-            Subspawn dialog {
-                give PlayersStillUpgrading(owner)
-                
-                with IsPresent {
-                    if !IsPresent {
-                        Expire // Player has left and will never choose an upgrade
-                    }
-                }
-                
-                UpgradeDialog
-            }
-        }
-
-        Subspawn dialog {
-            WaitingForPlayersToUpgradeDialog
-        }
+        TriggerUpgradeMode
 
         while !PlayersStillUpgrading.IsEmpty {
             await PlayersStillUpgrading
@@ -33,12 +18,54 @@ pub await fn PlayUpgradeRound() {
     }
 }
 
+pub fn this.UpgradeSystem([owner]) {
+    on TriggerUpgradeMode {
+        await Subspawn dialog {
+            give PlayersStillUpgrading(owner)
+            UpgradeDialog
+        }
+        await Subspawn dialog {
+            WaitingForPlayersToUpgradeDialog
+            
+            while !PlayersStillUpgrading.IsEmpty {
+                await PlayersStillUpgrading
+            }
+            Expire
+        }
+    }
+}
+
 fn dialog.UpgradeDialog([owner]) {
+    const UpgradeTimeLimit = 15s
+    let deadline = Tick + UpgradeTimeLimit
+    
     OverlayContent {
         H1(animate=Animate:FlyFromTop) { "Asteroid Field Cleared!" }
-        UpgradeOptionPanel(WantDamage) { "+30% Damage" }
-        UpgradeOptionPanel(WantRateOfFire) { "+25% Rate of Fire" }
+        VStack(animate=Animate:FlyFromBottom) {
+            Panel {
+                HStack {
+                    P { "+30% Damage" }
+                    Blank(expand=true)
+                    RaisedButton(PressIntent<upgrade>(WantDamage), backgroundColor=Color:Primary) { "Upgrade" }
+                }
+            }
+            Panel {
+                HStack {
+                    P { "+25% Rate of Fire" }
+                    Blank(expand=true)
+                    RaisedButton(PressIntent<upgrade>(WantRateOfFire), backgroundColor=Color:Primary) { "Upgrade" }
+                }
+            }
+    
+            P(fontSize=0.9, color=#fffc, align=Align:Center) {
+                "Time until next wave: "
+                with Tick(1s) { %(Round((deadline - Tick) / 1s).Max(0)) }
+                " seconds"
+            }
+        }
     }
+
+    once Tick(UpgradeTimeLimit) { Expire }
 
     once Pressed<upgrade> choice {
         match choice {
@@ -55,16 +82,6 @@ fn dialog.UpgradeDialog([owner]) {
     }
 }
 
-fn UpgradeOptionPanel(choice, [ui]) |use ui| {
-    Panel(animate=Animate:FlyFromBottom) {
-        HStack {
-            P { delve() }
-            Blank(expand=true)
-            RaisedButton(PressIntent<upgrade>(choice), backgroundColor=Color:Primary) { "Upgrade" }
-        }
-    }
-}
-
 fn PrintUpgradedMsg() |use ui| {
     PrintBottom(duration=7s) {
         InsetPanel(align=Align:Center) {
@@ -77,7 +94,7 @@ fn dialog.WaitingForPlayersToUpgradeDialog() {
     BottomContent {
         InsetPanel {
             P(fontSize=0.9) {
-                "Waiting for players to choose an upgrade: "
+                "Waiting for players: "
                 with PlayersStillUpgrading {
                     for use index, owner in PlayersStillUpgrading %%{
                         if index > 0 {

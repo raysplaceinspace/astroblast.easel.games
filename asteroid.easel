@@ -21,9 +21,8 @@ pub fn unit.Asteroid(pos, parent?, division=1) {
     )
     BoundaryWrappingSystem(radius=)
     PolygonCollider(shape=Circle(radius=), category=Category:Asteroid)
-    DrainingSystem(radius=)
-    
     HealthSystem(maxHealth = 100 / division)
+    DrainingSystem(radius=)
 
     with Health {
         await Paint

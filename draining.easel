@@ -1,12 +1,13 @@
-pub collect World.IsDraining = false
+pub collect World.DrainingModeEnabled = false
 
 pub fn this.DrainingSystem(radius, [body]) {
-    with IsDraining {
-        while IsDraining {
+    on AfterPhysics {
+        if DrainingModeEnabled {
             if Pos.X.Abs > BoundaryRadius + radius || Pos.Y.Abs > BoundaryRadius + radius {
                 Expire
             }
-            await AfterPhysics
+        } else {
+            await DrainingModeEnabled
         }
     }
 }
