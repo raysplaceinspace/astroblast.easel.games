@@ -28,29 +28,22 @@ pub game fn World.Main(maxHumanPlayers=5) {
 
     let wave = 1
     loop {
-        PrintBottom(duration=5s) {
-            Panel(backgroundColor=#f004, animate=Animate:FlyFromTop) {
-                "Wave " + wave
-            }
-            Blank(height=1)
-        }
+        PrintWaveMsg(wave=)
         
-        await Spawn {
-            AsteroidFieldSystem
-            await Tick(30s)
-            Expire
-        }
-
-        await Spawn {
-            give IsDraining(true)
-            while QueryAny(filter=Category:Asteroid) { await Tick }
-            Expire
-        }
-        
+        await PlayAsteroidRound
         await PlayUpgradeRound
         
         AsteroidSpeedMultiplier *= 1.1
         wave += 1
+    }
+}
+
+fn PrintWaveMsg(wave) {
+    PrintBottom(duration=5s) {
+        Panel(backgroundColor=#f004, animate=Animate:FlyFromTop) {
+            "Wave " + wave
+        }
+        Blank(height=1)
     }
 }
 
