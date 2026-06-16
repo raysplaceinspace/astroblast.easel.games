@@ -11,9 +11,11 @@ pub await fn PlayUpgradeRound() {
         for use owner in QueryPlayers(isEliminated=false) {
             Subspawn dialog {
                 give PlayersStillUpgrading(owner)
+                
                 with IsPresent {
-                    // If player leaves, don't let them block other players
-                    if !IsPresent { Expire }
+                    if !IsPresent {
+                        Expire // Player has left and will never choose an upgrade
+                    }
                 }
                 
                 UpgradeDialog

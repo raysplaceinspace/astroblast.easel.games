@@ -1,0 +1,12 @@
+pub prop World.IsDraining = false
+
+pub fn this.DrainingSystem(radius, [body]) {
+    with IsDraining {
+        while IsDraining {
+            if Pos.X.Abs > BoundaryRadius + radius || Pos.Y.Abs > BoundaryRadius + radius {
+                Expire
+            }
+            await AfterPhysics
+        }
+    }
+}
