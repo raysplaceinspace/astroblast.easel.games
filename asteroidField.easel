@@ -6,7 +6,9 @@ pub await fn PlayAsteroidRound(duration=30s) {
     }
     await Spawn {
         give DrainingModeEnabled(true)
-        while QueryAny(filter=Category:Asteroid) { await Tick }
+        while QueryAny(filter=Category:Asteroid | Category:Powerup) {
+            await Tick
+        }
         Expire
     }
 }

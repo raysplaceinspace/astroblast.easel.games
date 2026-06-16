@@ -1,9 +1,6 @@
 pub prop owner.DamageFactor = 1
 pub prop owner.RateOfFireFactor = 1
 
-symbol WantDamage
-symbol WantRateOfFire
-
 pub signal World.TriggerUpgradeMode
 pub collect World.PlayersStillUpgrading
 
@@ -46,14 +43,14 @@ fn dialog.UpgradeDialog([owner]) {
                 HStack {
                     P { "+30% Damage" }
                     Blank(expand=true)
-                    RaisedButton(PressIntent<upgrade>(WantDamage), backgroundColor=Color:Primary) { "Upgrade" }
+                    RaisedButton(PressIntent<upgrade>($wantDamage), backgroundColor=Color:Primary) { "Upgrade" }
                 }
             }
             Panel {
                 HStack {
                     P { "+25% Rate of Fire" }
                     Blank(expand=true)
-                    RaisedButton(PressIntent<upgrade>(WantRateOfFire), backgroundColor=Color:Primary) { "Upgrade" }
+                    RaisedButton(PressIntent<upgrade>($wantRateOfFire), backgroundColor=Color:Primary) { "Upgrade" }
                 }
             }
     
@@ -69,11 +66,11 @@ fn dialog.UpgradeDialog([owner]) {
 
     once Pressed<upgrade> choice {
         match choice {
-            WantDamage => {
+            $wantDamage => {
                 DamageFactor += 0.3
                 PrintUpgradedMsg { "Damage upgraded!" }
             },
-            WantRateOfFire => {
+            $wantRateOfFire => {
                 RateOfFireFactor += 0.25
                 PrintUpgradedMsg { "Rate of fire upgraded!" }
             },

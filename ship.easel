@@ -1,9 +1,9 @@
-pub fn unit.Hero([owner]) {
+pub fn unit.Ship([owner]) {
     use body=unit
     let radius=1
     
     Body(pos = 0.5 * BoundaryRadius * Random * RandomVector)
-    PolygonCollider(shape=Circle(radius=), category=Category:Hero)
+    PolygonCollider(shape=Circle(radius=), category=Category:Ship)
     
     BoundaryWrappingSystem(radius=)
     HealthSystem(maxHealth=100)

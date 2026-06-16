@@ -8,12 +8,12 @@ pub fn unit.MultiShotPowerup(pos) {
     BoundaryWrappingSystem(radius=)
     DrainingSystem(radius=)
     
-    PolygonCollider(shape=Circle(radius=), category=Category:Powerup, collideWith=Category:Hero)
+    PolygonCollider(shape=Circle(radius=), category=Category:Powerup, collideWith=Category:Ship)
     PolygonSprite(shape=Circle(radius=1.5*radius), color=, opacity=0.5, luminous=1, bloom=3, bloomAlpha=1)
     ImageSprite(@bolt.png, radius=, luminous=1)
 
     once BeforeCollide that {
-        if that.Category.Overlaps(Category:Hero) {
+        if that.Category.Overlaps(Category:Ship) {
             use unit=that, body=unit
             Spawn {
                 give that.NumExtraLasers(2)

@@ -12,7 +12,7 @@ pub game fn World.Main(maxHumanPlayers=5) {
         ScoreSystem
         
         await Subspawn unit {
-            Hero
+            Ship
             UpgradeSystem
         }
         
