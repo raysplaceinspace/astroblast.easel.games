@@ -1,21 +1,3 @@
-pub await fn PlayAsteroidRound(wave, duration=30s) {
-    PrintBottom(duration=5s) {
-        Panel(backgroundColor=#f004, animate=Animate:FlyFromTop) {
-            "Wave " + wave
-        }
-        Blank(height=1)
-    }
-        
-    await Spawn {
-        AsteroidFieldSystem
-        once Tick(duration) { Expire }
-    }
-    
-    IsDraining = true
-    while QueryAny(filter=Category:Asteroid) { await Tick }
-    IsDraining = false
-}
-
 pub fn this.AsteroidFieldSystem() {
     on Tick(1s) {
         if QueryCount(filter=Category:Asteroid) < 10 {

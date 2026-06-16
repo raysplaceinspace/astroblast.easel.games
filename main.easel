@@ -34,15 +34,18 @@ pub game fn World.Main(maxHumanPlayers=5) {
             }
             Blank(height=1)
         }
-            
+        
         await Spawn {
             AsteroidFieldSystem
-            once Tick(30s) { Expire }
+            await Tick(30s)
+            Expire
         }
-        
-        IsDraining = true
-        while QueryAny(filter=Category:Asteroid) { await Tick }
-        IsDraining = false
+
+        await Spawn {
+            give IsDraining(true)
+            while QueryAny(filter=Category:Asteroid) { await Tick }
+            Expire
+        }
         
         await PlayUpgradeRound
         

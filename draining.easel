@@ -1,4 +1,4 @@
-pub prop World.IsDraining = false
+pub collect World.IsDraining = false
 
 pub fn this.DrainingSystem(radius, [body]) {
     with IsDraining {
