@@ -1,5 +1,6 @@
 pub prop owner.DamageFactor = 1
 pub prop owner.RateOfFireFactor = 1
+pub prop owner.HasUnlockedBombs = false
 
 pub signal World.TriggerUpgradeMode
 pub collect World.PlayersStillUpgrading
@@ -15,7 +16,7 @@ pub await fn PlayUpgradeRound() {
     }
 }
 
-pub fn this.UpgradeSystem([owner]) {
+pub fn this.UpgradeSystem([unit, owner]) {
     on TriggerUpgradeMode {
         await Subspawn dialog {
             give PlayersStillUpgrading(owner)
@@ -32,7 +33,7 @@ pub fn this.UpgradeSystem([owner]) {
     }
 }
 
-fn dialog.UpgradeDialog([owner]) {
+fn dialog.UpgradeDialog([unit, owner]) {
     const UpgradeTimeLimit = 15s
     let deadline = Tick + UpgradeTimeLimit
     
@@ -51,6 +52,16 @@ fn dialog.UpgradeDialog([owner]) {
                     P { "+25% Rate of Fire" }
                     Blank(expand=true)
                     RaisedButton(PressIntent<upgrade>($wantRateOfFire), backgroundColor=Color:Primary) { "Upgrade" }
+                }
+            }
+
+            if !HasUnlockedBombs {
+                Panel {
+                    HStack {
+                        P { "Unlock Bomb Ability" }
+                        Blank(expand=true)
+                        RaisedButton(PressIntent<upgrade>($wantBombs), backgroundColor=Color:Primary) { "Upgrade" }
+                    }
                 }
             }
     
@@ -72,6 +83,10 @@ fn dialog.UpgradeDialog([owner]) {
             },
             $wantRateOfFire => {
                 RateOfFireFactor += 0.25
+                PrintUpgradedMsg { "Rate of fire upgraded!" }
+            },
+            $wantBombs => {
+                HasUnlockedBombs = true
                 PrintUpgradedMsg { "Rate of fire upgraded!" }
             },
         }

@@ -1,0 +1,28 @@
+pub prop unit.SelectedAbility
+pub gallery unit.AbilityGallery
+
+pub fn unit.AbilitySystem([owner]) {
+    SelectedAbility = Subspawn ability { LaserAbility }
+
+    with HasUnlockedBombs {
+        if HasUnlockedBombs {
+            Subspawn ability { BombAbility }
+            break
+        }
+    }
+    
+    CommandBarLeft {
+        HStack(padding=1) {
+            AbilityGallery
+        }
+    }
+}
+
+pub fn AbilityIcon(image, keycode, isSelected, [ui]) {
+    Pip(keycode, backgroundColor=Color:Primary, zStack=true) {
+        Image(image, height=(isSelected ? 4 : 3))
+        ZOverlay(align=Align:Left, vAlign=VAlign:Bottom, padding=0.25) {
+            Span(bold=true, fontSize=1.5) { KeyBindingDisplay(keycode) }
+        }
+    }
+}

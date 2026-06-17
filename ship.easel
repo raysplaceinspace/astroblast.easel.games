@@ -7,7 +7,6 @@ pub fn unit.Ship([owner]) {
     
     BoundaryWrappingSystem(radius=)
     HealthSystem(maxHealth=100)
-    WeaponSystem
     
     TextSprite(PlayerName, screenOffset=@(0, 2*radius), radius=0.5, vAlign=VAlign:Top, opacity=0.5, noRotation=true, stroke=0.25, strobe=false)
     Strand(body=unit, to=Position:AtPointer, color=#00000000, fade=#000000ff, opacity=0.1, radius=0.2, audience=owner, strobe=false, layer=-50)

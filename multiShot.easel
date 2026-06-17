@@ -30,3 +30,10 @@ pub fn unit.MultiShotPowerup(pos) {
         Expire
     }
 }
+
+pub fn MultiShot(anglePerShot=0.05rev, [unit]) |angleOffset| {
+    let startAngle = -0.5 * anglePerShot * NumExtraShots
+    for i in Range(0, 1+NumExtraShots) {
+        delve(angleOffset = startAngle + i*anglePerShot)
+    }
+}

@@ -1,6 +1,27 @@
-pub const BombCooldown = 1s
+pub fn ability.BombAbility([unit, owner]) {
+    let keycode=Digit2, cooldown=1.25s
+    
+    on ButtonDown(keycode) { SelectedAbility = ability }
+    
+    on ButtonDown(Click) {
+        while SelectedAbility == ability && IsButtonDown(Click) {
+            MultiShot angleOffset {
+                Spawn projectile {
+                    Bomb(angleOffset=)
+                }
+            }
+            await Tick(cooldown / RateOfFireFactor)
+        }
+    }
+    
+    give AbilityGallery {
+        with SelectedAbility {
+            AbilityIcon(keycode=, image=@fire-bomb.svg, isSelected=(SelectedAbility == ability))
+        }
+    }
+}
 
-pub fn projectile.Bomb(unit, angleOffset, [owner]) {
+pub fn projectile.Bomb(angleOffset=0rev, [unit, owner]) {
     use body=projectile, luminous=1
     let speed=10, impulse=20, radius=0.3, color=#00ccff
     let shape=Capsule(radius=, extent=0.1)
@@ -12,10 +33,9 @@ pub fn projectile.Bomb(unit, angleOffset, [owner]) {
         turnRate = 2rev * (Random < 0.5 ? 1 : -1),
     )
     PolygonCollider(
-        shape=,
-        category=Category:Projectile,
-        intercept=true,
-        parent=unit,
+        shape=Circle(radius=detonateRadius),
+        category=Category:Projectile, collideWith=(Category:Tangible ^ Category:Projectile),
+        intercept=true, parent=unit, isSensor=true,
     )
 
     PolygonSprite(shape=, color=, bloom=3, glare=0.25, luminous=1, shadow=0.5)
@@ -33,7 +53,7 @@ pub fn projectile.Bomb(unit, angleOffset, [owner]) {
 
         for that in QueryWithinRadius(areaOfEffect) {
             if that.Category.Overlaps(Category:Asteroid) {
-                that.ApplyDamage(17.5 * DamageFactor)
+                that.ApplyDamage(20 * DamageFactor)
                 that.ApplyImpulse(impulse * Direction(that.Pos - Pos))
                 if that.Health <= 0 {
                     Score += 10
