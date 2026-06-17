@@ -1,6 +1,6 @@
-pub collect unit.RapidFireFactor = 1
+pub collect unit.NumExtraShots = 0
 
-pub fn unit.RapidFirePowerup(pos) {
+pub fn unit.MultiShotPowerup(pos) {
     use body=unit
     let radius=0.5, speed=2, color=#ffaa00
 
@@ -14,9 +14,8 @@ pub fn unit.RapidFirePowerup(pos) {
 
     once BeforeCollide that {
         if that.Category.Overlaps(Category:Ship) {
-            use unit=that, body=unit
             Spawn {
-                give that.RapidFireFactor(2.5)
+                give that.NumExtraShots(2)
 
                 PolygonSprite(
                     shape=Circle(0),

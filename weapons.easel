@@ -10,14 +10,19 @@ pub fn unit.WeaponSystem([owner]) {
 
     on ButtonDown(Click) {
         while IsButtonDown(Click) {
-            match SelectedWeapon {
-                WantLaser => {
-                    HasUsedLaser = true
-                    Spawn projectile { Laser(unit=) }
-                },
-                WantBombs => {
-                    HasUsedBombs = true
-                    Spawn projectile { Bomb(unit=) }
+            const AnglePerShot = 0.05rev
+            let startAngle = -0.5 * AnglePerShot * NumExtraShots
+            for i in Range(0, 1+NumExtraShots) {
+                let angleOffset = startAngle + i * AnglePerShot
+                match SelectedWeapon {
+                    WantLaser => {
+                        HasUsedLaser = true
+                        Spawn projectile { Laser(unit=, angleOffset=) }
+                    },
+                    WantBombs => {
+                        HasUsedBombs = true
+                        Spawn projectile { Bomb(unit=, angleOffset=) }
+                    }
                 }
             }
 
@@ -25,7 +30,7 @@ pub fn unit.WeaponSystem([owner]) {
                 WantLaser => LaserCooldown,
                 WantBombs => BombCooldown,
             }
-            await Tick(cooldown / RateOfFireFactor / RapidFireFactor)
+            await Tick(cooldown / RateOfFireFactor)
         }
     }
 

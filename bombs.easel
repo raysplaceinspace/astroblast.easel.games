@@ -1,7 +1,7 @@
 pub symbol WantBombs
 pub const BombCooldown = 1s
 
-pub fn projectile.Bomb(unit, [owner]) {
+pub fn projectile.Bomb(unit, angleOffset, [owner]) {
     use body=projectile, luminous=1
     let speed=10, impulse=20
     let radius=0.3, areaOfEffect=5, color=#00ccff
@@ -9,7 +9,7 @@ pub fn projectile.Bomb(unit, [owner]) {
 
     Body(
         pos=unit.Pos,
-        velocity = speed * Direction(unit.Heading),
+        velocity = speed * Direction(unit.Heading + angleOffset),
         turnRate = 2rev * (Random < 0.5 ? 1 : -1),
     )
     PolygonCollider(

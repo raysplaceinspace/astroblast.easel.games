@@ -1,13 +1,13 @@
 pub symbol WantLaser
 pub const LaserCooldown = 0.5s
 
-pub fn projectile.Laser(unit, [owner]) {
+pub fn projectile.Laser(unit, angleOffset, [owner]) {
     use body=projectile
     let speed=50, radius=0.25, color=#00ccff
 
     Body(
         pos=unit.Pos,
-        velocity = speed * Direction(unit.Heading),
+        velocity = speed * Direction(unit.Heading + angleOffset),
     )
     PolygonCollider(
         shape=Circle(radius=),
