@@ -1,4 +1,3 @@
-pub symbol WantBombs
 pub const BombCooldown = 1s
 
 pub fn projectile.Bomb(unit, angleOffset, [owner]) {

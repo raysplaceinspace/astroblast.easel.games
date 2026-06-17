@@ -1,4 +1,3 @@
-pub symbol WantLaser
 pub const LaserCooldown = 0.5s
 
 pub fn projectile.Laser(unit, angleOffset, [owner]) {

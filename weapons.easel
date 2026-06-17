@@ -1,6 +1,9 @@
 pub prop unit.SelectedWeapon = WantLaser
-pub prop owner.HasUsedLaser = false
-pub prop owner.HasUsedBombs = false
+symbol WantLaser
+symbol WantBombs
+
+prop owner.HasUsedLaser = false
+prop owner.HasUsedBombs = false
 
 pub fn unit.WeaponSystem([owner]) {
     use body=unit
