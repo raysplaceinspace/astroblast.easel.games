@@ -1,6 +1,6 @@
-pub collect unit.NumExtraLasers ~ Sum
+pub collect unit.RapidFireFactor = 1
 
-pub fn unit.MultiShotPowerup(pos) {
+pub fn unit.RapidFirePowerup(pos) {
     use body=unit
     let radius=0.5, speed=2, color=#ffaa00
 
@@ -16,12 +16,13 @@ pub fn unit.MultiShotPowerup(pos) {
         if that.Category.Overlaps(Category:Ship) {
             use unit=that, body=unit
             Spawn {
-                give that.NumExtraLasers(2)
+                give that.RapidFireFactor(2.5)
 
                 PolygonSprite(
-                    shape=Circle(radius=0),
-                    color=, luminous=1, bloom=5, bloomAlpha=1,
-                    opacity=0.5, flicker=0.25,
+                    shape=Circle(0),
+                    color=, luminous=1,
+                    bloom=5, bloomAlpha=1,
+                    opacity=0.5,
                     layer=-10)
 
                 once Tick(10s) { Expire }

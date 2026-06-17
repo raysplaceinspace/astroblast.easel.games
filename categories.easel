@@ -1,5 +1,6 @@
 pub tangible category Category:Ship
 pub tangible category Category:Projectile
+pub tangible category Category:Sensor
 pub tangible category Category:Alien
 pub tangible category Category:Asteroid
 pub tangible category Category:Powerup

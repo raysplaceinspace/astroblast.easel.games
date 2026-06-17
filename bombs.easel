@@ -1,0 +1,53 @@
+pub symbol WantBombs
+pub const BombCooldown = 1s
+
+pub fn projectile.Bomb(unit, [owner]) {
+    use body=projectile, luminous=1
+    let speed=10, impulse=20
+    let radius=0.3, areaOfEffect=5, color=#00ccff
+    let shape=Capsule(radius=, extent=0.1)
+
+    Body(
+        pos=unit.Pos,
+        velocity = speed * Direction(unit.Heading),
+        turnRate = 2rev * (Random < 0.5 ? 1 : -1),
+    )
+    PolygonCollider(
+        shape=,
+        category=Category:Projectile,
+        intercept=true,
+        parent=unit,
+    )
+    PolygonCollider(
+        shape=Circle(radius=0.3*areaOfEffect),
+        category=Category:Sensor,
+        isSensor=true,
+        parent=unit,
+    )
+
+    PolygonSprite(shape=, color=, bloom=3, glare=0.25, luminous=1, shadow=0.5)
+
+    on Paint(0.1s) {
+        PolygonSpark(shape=, color=, fade=1, shine=0.25, luminous=1, crater=0.9, dissipate=0.5s)
+    }
+    
+    once Tick(3s) { Expire }
+    once BeforeCollide { Expire }
+
+    once BeforeDespawn {
+        Spark(color=, radius=areaOfEffect, glare=0.1, glareAlpha=0.1, feather=1, luminous=1, dissipate=0.25s)
+        repeat 5 {
+            Spark(color=, radius=, splatter=1, speed=10, glare=0.5, bloom=1, feather=1, luminous=1, dissipate=0.5s)
+        }
+
+        for that in QueryWithinRadius(areaOfEffect) {
+            if that.Category.Overlaps(Category:Asteroid) {
+                that.ApplyDamage(15 * DamageFactor)
+                that.ApplyImpulse(impulse * Direction(that.Pos - Pos))
+                if that.Health <= 0 {
+                    Score += 10
+                }
+            }
+        }
+    }
+}

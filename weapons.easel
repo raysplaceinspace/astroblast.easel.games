@@ -1,0 +1,48 @@
+pub prop unit.SelectedWeapon = WantLaser
+pub prop owner.HasUsedLaser = false
+pub prop owner.HasUsedBombs = false
+
+pub fn unit.WeaponSystem([owner]) {
+    use body=unit
+
+    on ButtonDown(Digit1) { SelectedWeapon = WantLaser }
+    on ButtonDown(Digit2) { SelectedWeapon = WantBombs }
+
+    on ButtonDown(Click) {
+        while IsButtonDown(Click) {
+            match SelectedWeapon {
+                WantLaser => {
+                    HasUsedLaser = true
+                    Spawn projectile { Laser(unit=) }
+                },
+                WantBombs => {
+                    HasUsedBombs = true
+                    Spawn projectile { Bomb(unit=) }
+                }
+            }
+
+            let cooldown = match SelectedWeapon {
+                WantLaser => LaserCooldown,
+                WantBombs => BombCooldown,
+            }
+            await Tick(cooldown / RateOfFireFactor / RapidFireFactor)
+        }
+    }
+
+    behavior {
+        while !HasUsedLaser { await HasUsedLaser }
+        TopContent<weaponHelp> {
+            InsetPanel {
+                P {
+                    "Switch weapons by pressing "
+                    Span(bold=true, color=#00ff00) { "1" }
+                    " or "
+                    Span(bold=true, color=#00ff00) { "2" }
+                }
+            }
+        }
+
+        while !HasUsedBombs { await HasUsedBombs }
+        delete TopContent<weaponHelp>
+    }
+}
