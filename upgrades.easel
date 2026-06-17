@@ -87,7 +87,7 @@ fn dialog.UpgradeDialog([owner]) {
             },
             $wantBombs => {
                 HasUnlockedBombs = true
-                PrintUpgradedMsg { "Rate of fire upgraded!" }
+                PrintUpgradedMsg { "Unlocked bombs!" }
             },
         }
         Expire
