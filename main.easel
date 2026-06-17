@@ -13,10 +13,7 @@ pub game fn World.Main(maxHumanPlayers=5) {
 
         await Subspawn unit {
             Ship
-            AbilitySystem
             UpgradeSystem
-            
-            once ButtonDown(Click) { CommenceGame }
         }
         
         Eliminate

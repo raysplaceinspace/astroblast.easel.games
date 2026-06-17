@@ -16,7 +16,7 @@ pub await fn PlayUpgradeRound() {
     }
 }
 
-pub fn this.UpgradeSystem([unit, owner]) {
+pub fn this.UpgradeSystem([owner]) {
     on TriggerUpgradeMode {
         await Subspawn dialog {
             give PlayersStillUpgrading(owner)
@@ -33,7 +33,7 @@ pub fn this.UpgradeSystem([unit, owner]) {
     }
 }
 
-fn dialog.UpgradeDialog([unit, owner]) {
+fn dialog.UpgradeDialog([owner]) {
     const UpgradeTimeLimit = 15s
     let deadline = Tick + UpgradeTimeLimit
     
