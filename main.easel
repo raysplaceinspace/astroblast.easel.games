@@ -10,7 +10,7 @@ pub game fn World.Main(maxHumanPlayers=5) {
 
     SpawnEachPlayer owner {
         ScoreSystem
-        
+
         await Subspawn unit {
             Ship
             UpgradeSystem
@@ -28,7 +28,7 @@ pub game fn World.Main(maxHumanPlayers=5) {
     }
 
     let wave = 1
-    loop {
+    while QueryAnyPlayer(isEliminated=false) {
         PrintWaveMsg(wave=)
         
         await PlayAsteroidRound
@@ -37,6 +37,8 @@ pub game fn World.Main(maxHumanPlayers=5) {
         AsteroidSpeedMultiplier *= 1.1
         wave += 1
     }
+
+    ConcludeGame
 }
 
 fn PrintWaveMsg(wave) {

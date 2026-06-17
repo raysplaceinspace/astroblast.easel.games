@@ -12,6 +12,8 @@ pub fn unit.WeaponSystem([owner]) {
     on ButtonDown(Digit2) { SelectedWeapon = WantBombs }
 
     on ButtonDown(Click) {
+        CommenceGame
+        
         while IsButtonDown(Click) {
             const AnglePerShot = 0.05rev
             let startAngle = -0.5 * AnglePerShot * NumExtraShots

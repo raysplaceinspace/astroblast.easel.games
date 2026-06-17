@@ -37,10 +37,6 @@ pub fn unit.Ship([owner]) {
         Heading = Angle(Pointer - Pos)
     }
 
-    on ButtonDown(Click) {
-        CommenceGame
-    }
-
     on BeforeCollide that {
         if that.Category.Overlaps(Category:Asteroid) {
             that.ApplyDamage(50)
