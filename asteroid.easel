@@ -46,10 +46,21 @@ pub fn unit.Asteroid(pos, parent?, division=1) {
                 }
             }
         }
+
+        SpawnAsteroidLoot(pos=Pos)
         Expire
     }
 
     on BeforeCollide that {
         that.ApplyDamage(50 / division)
+    }
+}
+
+fn SpawnAsteroidLoot(pos) {
+    if Random < 0.005 {
+        surprise {
+            0.2 => Spawn unit { ExtraLifePowerup(pos=) },
+            0.8 => Spawn unit { MultiShotPowerup(pos=) },
+        }
     }
 }

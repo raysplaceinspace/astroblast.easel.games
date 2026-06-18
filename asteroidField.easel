@@ -1,4 +1,4 @@
-pub await fn PlayAsteroidRound(duration=30s) {
+pub await fn PlayAsteroidRound(duration=60s) {
     await Spawn {
         AsteroidFieldSystem
         await Tick(duration)
@@ -6,7 +6,7 @@ pub await fn PlayAsteroidRound(duration=30s) {
     }
     await Spawn {
         give DrainingModeEnabled(true)
-        while QueryAny(filter=Category:Asteroid | Category:Powerup) {
+        while QueryAny(filter=(Category:Asteroid | Category:Powerup)) {
             await Tick
         }
         Expire
@@ -15,18 +15,12 @@ pub await fn PlayAsteroidRound(duration=30s) {
 
 pub fn this.AsteroidFieldSystem() {
     on Tick(1s) {
-        if QueryCount(filter=Category:Asteroid) < 10 {
+        if QueryCount(filter=Category:Asteroid) < 25 {
             let radius=5, pos=RandomBoundaryPos(radius=)
             if pos.QueryAnyWithinRadius(radius=) { continue }
             Spawn unit {
                 Asteroid(pos=)
             }
-        }
-    }
-    
-    once Tick(10s) {
-        Spawn unit {
-            MultiShotPowerup(pos = RandomBoundaryPos(radius=3))
         }
     }
 }

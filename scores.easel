@@ -1,7 +1,7 @@
 pub prop owner.Score = 0
 
 pub accumulator owner.BestScore = 0
-pub prop owner.HasBeatenBestScore = false
+pub prop owner.HasExceededBestScore = false
 
 pub fn owner.ScoreSystem() {
     Score = 0
@@ -26,7 +26,7 @@ pub fn owner.ScoreSystem() {
     with Score {
         if Score > BestScore {
             BestScore(showOnLeaderboard=true) = Score
-            HasBeatenBestScore = true
+            HasExceededBestScore = true
         }
     }
 }

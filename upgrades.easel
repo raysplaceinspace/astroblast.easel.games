@@ -18,6 +18,7 @@ pub await fn PlayUpgradeRound() {
 
 pub fn this.UpgradeSystem([owner]) {
     on TriggerUpgradeMode {
+        if Eliminated { break }
         await Subspawn dialog {
             give PlayersStillUpgrading(owner)
             UpgradeDialog

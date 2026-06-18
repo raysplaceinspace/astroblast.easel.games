@@ -10,13 +10,20 @@ pub game fn World.Main(maxHumanPlayers=5) {
 
     SpawnEachPlayer owner {
         ScoreSystem
+        UpgradeSystem
+        LivesSystem
 
-        await Subspawn unit {
-            Ship
-            UpgradeSystem
+        loop {
+            await Subspawn unit {
+                Ship
+            }
+
+            if NumLivesRemaining <= 0 { break }
+            NumLivesRemaining -= 1
+            await Tick(2s)
         }
         
-        Eliminate
+        Eliminated = true
         
         Subspawn dialog {
             GameOverDialog
@@ -76,7 +83,7 @@ fn dialog.GameOverDialog([owner]) {
                     Span(bold=true) {%(Score) }
                 }
                 
-                if HasBeatenBestScore {
+                if HasExceededBestScore {
                     P(color=#e580ff, bold=true) {
                         "New high score!"
                     }

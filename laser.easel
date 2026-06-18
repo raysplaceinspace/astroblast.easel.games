@@ -48,9 +48,7 @@ pub fn projectile.Laser(angleOffset=0rev, [unit, owner]) {
         
         if that.Category.Overlaps(Category:Asteroid) {
             that.ApplyDamage(10 * DamageFactor)
-            if that.Health <= 0 {
-                Score += 10
-            }
+            Score += 10
         }
         Expire
     }

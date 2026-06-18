@@ -1,4 +1,4 @@
-pub collect unit.NumExtraShots = 0
+pub collect unit.NumExtraShots ~ Sum
 
 pub fn unit.MultiShotPowerup(pos) {
     use body=unit
@@ -15,14 +15,14 @@ pub fn unit.MultiShotPowerup(pos) {
     once BeforeCollide that {
         if that.Category.Overlaps(Category:Ship) {
             Spawn {
+                use unit=that, body=unit
+                
                 give that.NumExtraShots(2)
 
                 PolygonSprite(
-                    shape=Circle(0),
-                    color=, luminous=1,
-                    bloom=5, bloomAlpha=1,
-                    opacity=0.5,
-                    layer=-10)
+                    shape=Circle(0), color=, luminous=1,
+                    bloom=5, bloomAlpha=1, opacity=0.5, layer=-10,
+                )
 
                 once Tick(10s) { Expire }
             }
