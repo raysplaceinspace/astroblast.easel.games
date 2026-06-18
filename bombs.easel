@@ -16,7 +16,11 @@ pub fn ability.BombAbility([unit, owner]) {
     
     give AbilityGallery {
         with SelectedAbility {
-            AbilityIcon(keycode=, image=@fire-bomb.svg, isSelected=(SelectedAbility == ability))
+            AbilityIcon(
+                keycode=, image=@fire-bomb.svg,
+                isSelected=(SelectedAbility == ability),
+                tooltip="Press 2 for Bombs",
+            )
         }
     }
 }

@@ -18,8 +18,8 @@ pub fn unit.AbilitySystem([owner]) {
     }
 }
 
-pub fn AbilityIcon(image, keycode, isSelected, [ui]) {
-    Pip(keycode, backgroundColor=Color:Primary, zStack=true) {
+pub fn AbilityIcon(image, keycode, isSelected, tooltip?, [ui]) {
+    Pip(keycode, backgroundColor=Color:Primary, tooltip=, zStack=true) {
         Image(image, height=(isSelected ? 4 : 3))
         ZOverlay(align=Align:Left, vAlign=VAlign:Bottom, padding=0.25) {
             Span(bold=true, fontSize=1.5) { KeyBindingDisplay(keycode) }
