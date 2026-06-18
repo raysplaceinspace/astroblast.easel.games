@@ -95,7 +95,7 @@ fn dialog.UpgradeDialog([owner]) {
     }
 }
 
-fn PrintUpgradedMsg() |use ui| {
+fn PrintUpgradedMsg([owner]) |use ui| {
     PrintBottom(duration=7s) {
         InsetPanel(align=Align:Center) {
             delve()

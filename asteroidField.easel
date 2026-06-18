@@ -15,7 +15,7 @@ pub await fn PlayAsteroidRound(duration=60s) {
 
 pub fn this.AsteroidFieldSystem() {
     on Tick(1s) {
-        if QueryCount(filter=Category:Asteroid) < 25 {
+        if QueryCount(filter=Category:Asteroid) < 20 {
             let radius=5, pos=RandomBoundaryPos(radius=)
             if pos.QueryAnyWithinRadius(radius=) { continue }
             Spawn unit {
