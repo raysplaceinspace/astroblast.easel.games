@@ -1,0 +1,34 @@
+pub page fn owner.AboutPage() {
+    Content {
+        H1 { "About Astroblast" }
+        
+        P {
+            "This is one of the example games for "
+            Link("https://easel.games") { "Easel" }
+            ", the reactive multiplayer engine."
+        }
+
+        H2 { "Credits" }
+        
+        P {
+            Span(bold=true) { "Astroblast" }
+            " was made by "
+            Span(bold=true) { "raysplaceinspace" }
+            ". "
+        }
+        
+        P {
+            "Graphics are from "
+            Link("https://kenney.nl") { "Kenney" }
+            "."
+        }
+        
+        P {
+            "Ability icons by "
+            Span(bold=true) { "Lorc" }
+            " from "
+            Link("https://game-icons.net") { "Game-Icons.net" }
+            "."
+        }
+    }
+}
