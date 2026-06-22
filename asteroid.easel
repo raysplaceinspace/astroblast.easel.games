@@ -1,4 +1,4 @@
-pub prop World.AsteroidSpeedMultiplier = 1
+pub field World.AsteroidSpeedMultiplier = 1
 
 pub fn unit.Asteroid(pos, parent?, division=1) {
     use body=unit
@@ -35,7 +35,7 @@ pub fn unit.Asteroid(pos, parent?, division=1) {
     } 
 
     once OutOfHealth {
-        repeat 3 {
+        repeat 12 / division {
             Spark(radius=1, screenOffset=radius*Random*RandomVector, glaze=1, luminous=1, color=#fc4, feather=1)
         }
         if division < 4 {
@@ -48,7 +48,6 @@ pub fn unit.Asteroid(pos, parent?, division=1) {
         }
 
         SpawnAsteroidLoot(pos=Pos)
-        Expire
     }
 
     on BeforeCollide that {

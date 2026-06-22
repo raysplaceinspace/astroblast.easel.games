@@ -1,4 +1,4 @@
-# Astroblast
+ Astroblast
 
 You have just created a new Easel project.
 
