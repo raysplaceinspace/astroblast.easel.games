@@ -6,13 +6,23 @@ pub page fn owner.HomePage {
         }
     }
     ContentScreen {
-        Standout { %(ProjectName) }
+        VStack(align=Align:Center, vAlign=VAlign:Middle, backgroundColor=#000a, expand=true, zStack=true) {
+            ZUnderlay {
+                Image(@home.png, stretch=true, expand=true)
+            }
+            
+            Standout {
+                FlyInWords(ProjectName)
+            }
 
-        VStack(gap=0.3) {
-            P(fontSize=0.8) { "Choose Your Name" }
-            PlayerNameEditor(width=25)
+            VStack(align=Align:Center, animate=Animate:FlyFromBottom) {
+                VStack(gap=0.3) {
+                    P(fontSize=0.8) { "Choose Your Name" }
+                    PlayerNameEditor(width=25)
+                }
+        
+                RaisedButton(Main, backgroundColor=Color:Primary, width=25, fontSize=1.5) { "Play" }
+            }
         }
-
-        RaisedButton(Main, backgroundColor=Color:Primary, width=25, fontSize=1.5) { "Play" }
     }
 }
