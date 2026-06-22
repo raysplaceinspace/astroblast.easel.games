@@ -6,13 +6,10 @@ pub signal World.TriggerUpgradeMode
 pub collect World.PlayersStillUpgrading
 
 pub await fn PlayUpgradeRound() {
-    await Spawn {
-        TriggerUpgradeMode
+    TriggerUpgradeMode
 
-        while !PlayersStillUpgrading.IsEmpty {
-            await PlayersStillUpgrading
-        }
-        Expire
+    while !PlayersStillUpgrading.IsEmpty {
+        await PlayersStillUpgrading
     }
 }
 
