@@ -23,6 +23,21 @@ pub fn unit.Ship([owner]) {
         let proportion = Health / MaxHealth
         ImageSprite(@hero.png, color=proportion.Mix(#f88, #fff), radius=1.5*radius, angleOffset=0.25rev, shadow=0.5)
     }
+
+    BottomLeftCommand(blend=BlendMode:Screen, offset=@(12,12)) {
+        TouchscreenOnly {
+            VStack {
+                VirtualJoystick(radius=4, knobProportion=0.75)
+            }
+        }
+    }
+    BottomRightCommand(blend=BlendMode:Screen, offset=@(12,12)) {
+        TouchscreenOnly {
+            VStack {
+                VirtualJoystick2(radius=4, knobProportion=0.75)
+            }
+        }
+    }
     
     on BeforePhysics {
         if Joystick == @(0, 0) {
@@ -39,6 +54,14 @@ pub fn unit.Ship([owner]) {
     
     with Pointer {
         Heading = Angle(Pointer - Pos)
+    }
+    on Joystick2 {
+        if Joystick2 == @(0, 0) {
+            ButtonUp(Click)
+        } else {
+            Heading = Joystick2.Angle
+            ButtonDown(Click)
+        }
     }
     
     once ButtonDown(Click) {
