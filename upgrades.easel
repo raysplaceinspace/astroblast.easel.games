@@ -86,11 +86,13 @@ fn dialog.UpgradeDialog([owner]) {
             $wantBombs => {
                 HasUnlockedBombs = true
                 PrintUpgradedMsg {
-                    "Unlocked bombs! Press "
-                    Span(bold=true, color=#0f0) { "1" }
-                    " or "
-                    Span(bold=true, color=#0f0) { "2" }
-                    " to switch weapons"
+                    P {
+                        "Unlocked bombs! Press "
+                        Span(bold=true, color=#0f0) { "1" }
+                        " or "
+                        Span(bold=true, color=#0f0) { "2" }
+                        " to switch weapons"
+                    }
                 }
             },
         }
