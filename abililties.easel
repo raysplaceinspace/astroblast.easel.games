@@ -11,7 +11,7 @@ pub fn unit.AbilitySystem([owner]) {
         }
     }
     
-    CommandBarLeft {
+    CommandBarRight {
         HStack(padding=1) {
             AbilityGallery
         }

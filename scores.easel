@@ -13,10 +13,18 @@ pub fn owner.ScoreSystem() {
             } else {
                 InsetPanel {
                     P {
-                        Span(bold=true, color=#0f0) { "Arrow Keys" }
-                        " to move, "
-                        Span(bold=true, color=#0f0) { "Click" }
-                        " to fire"
+                        TouchscreenOnly {
+                            "Use the on-screen "
+                            Span(bold=true, color=#0f0) { "joysticks" }
+                            " to move and fire"
+                        }
+                        NonTouchscreenOnly {
+                            Span(bold=true, color=#0f0) { "Arrow Keys" }
+                            " to move, "
+                            Span(bold=true, color=#0f0) { "Click" }
+                            " to fire"
+                        }
+
                     }
                 }
             }
