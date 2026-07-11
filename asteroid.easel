@@ -20,7 +20,7 @@ pub fn unit.Asteroid(pos, parent?, division=1) {
         turnRate=0.1rev*SignedRandom,
     )
     BoundaryWrappingSystem(radius=)
-    PolygonCollider(shape=Circle(radius=), category=Category:Asteroid)
+    PolygonCollider(shape=Circle(radius=), category=Category:Asteroid, parent=)
     HealthSystem(maxHealth = 100 / division)
     DrainingSystem(radius=)
 
